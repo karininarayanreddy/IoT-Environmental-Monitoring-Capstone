@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>IoT Environmental Monitoring | Task 04</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- MQTT.js -->
+    <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <!-- HEADER -->
+        <header>
+            <div>
+                <h1>IoT Environmental Monitoring</h1>
+                <p>Real-time sensor monitoring system</p>
+            </div>
+
+            <div class="connection">
+                <span
+                    id="status-indicator"
+                    class="status-indicator connecting">
+                </span>
+
+                <span id="connection-status">
+                    Connecting to MQTT...
+                </span>
+            </div>
+        </header>
+
+        <!-- LIVE OVERVIEW -->
+        <section>
+
+            <h2 class="section-title">Live Overview</h2>
+
+            <p style="color:#94a3b8; margin-bottom:18px;">
+                Environmental readings from ESP32 + DHT22
+            </p>
+
+            <div class="sensor-grid">
+
+                <!-- TEMPERATURE -->
+                <article class="sensor-card">
+                    <h3>TEMPERATURE</h3>
+
+                    <div>
+                        <span
+                            id="temperature"
+                            class="sensor-value">
+                            --
+                        </span>
+
+                        <span class="sensor-unit">°C</span>
+                    </div>
+
+                    <p style="color:#94a3b8; margin-top:10px;">
+                        Current temperature
+                    </p>
+                </article>
+
+                <!-- HUMIDITY -->
+                <article class="sensor-card">
+                    <h3>HUMIDITY</h3>
+
+                    <div>
+                        <span
+                            id="humidity"
+                            class="sensor-value">
+                            --
+                        </span>
+
+                        <span class="sensor-unit">%</span>
+                    </div>
+
+                    <p style="color:#94a3b8; margin-top:10px;">
+                        Current relative humidity
+                    </p>
+                </article>
+
+                <!-- DEVICE STATUS -->
+                <article class="sensor-card">
+                    <h3>DEVICE STATUS</h3>
+
+                    <div
+                        id="device-status"
+                        class="sensor-value"
+                        style="font-size:28px;">
+                        Waiting
+                    </div>
+
+                    <p style="color:#94a3b8; margin-top:10px;">
+                        ESP32 connection
+                    </p>
+                </article>
+
+                <!-- LAST UPDATE -->
+                <article class="sensor-card">
+                    <h3>LAST UPDATE</h3>
+
+                    <div
+                        id="last-update"
+                        class="sensor-value"
+                        style="font-size:28px;">
+                        --:--:--
+                    </div>
+
+                    <p style="color:#94a3b8; margin-top:10px;">
+                        Latest received reading
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- TEMPERATURE AND HUMIDITY CHARTS -->
+        <section>
+
+            <h2 class="section-title">
+                Sensor History
+            </h2>
+
+            <div class="chart-grid">
+
+                <article class="chart-card">
+                    <h3>Temperature History</h3>
+
+                    <div class="chart-container">
+                        <canvas id="temperatureChart"></canvas>
+                    </div>
+                </article>
+
+                <article class="chart-card">
+                    <h3>Humidity History</h3>
+
+                    <div class="chart-container">
+                        <canvas id="humidityChart"></canvas>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- SYSTEM INFORMATION -->
+        <section class="info-card">
+
+            <h2 class="section-title">
+                System Information
+            </h2>
+
+            <div class="info-grid">
+
+                <div class="info-item">
+                    <p>Device</p>
+                    <p>ESP32 DevKit V1</p>
+                </div>
+
+                <div class="info-item">
+                    <p>Sensor</p>
+                    <p>DHT22</p>
+                </div>
+
+                <div class="info-item">
+                    <p>Transport</p>
+                    <p>MQTT over WebSockets</p>
+                </div>
+
+                <div class="info-item">
+                    <p>MQTT Topic</p>
+                    <p>task04/esp32/environmental/7c91b2</p>
+                </div>
+
+                <div class="info-item">
+                    <p>Broker</p>
+                    <p>broker.hivemq.com</p>
+                </div>
+
+                <div class="info-item">
+                    <p>Update Interval</p>
+                    <p>2 seconds</p>
+                </div>
+
+            </div>
+        </section>
+
+        <footer>
+            IoT Environmental Monitoring Capstone<br>
+            ESP32 · DHT22 · MQTT
+        </footer>
+
+    </main>
+
+    <!-- Load application JavaScript LAST -->
+    <script src="script.js"></script>
+
+</body>
+</html>
